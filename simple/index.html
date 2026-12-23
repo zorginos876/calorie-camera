@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#140D04">
+<title>Calorie camera</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png">
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#140D04;color:#F3E7CC;font:18px/1.45 system-ui,sans-serif;text-align:center}
+main{padding:24px;max-width:360px}
+img{width:160px;height:160px}
+h1{font-size:28px;margin:16px 0 8px}
+p{margin:0 0 20px}
+a,button{display:block;box-sizing:border-box;width:100%;margin:12px 0 0;padding:14px 18px;border-radius:26px;border:2px solid #C6A369;font:600 18px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button{background:#C6A369;color:#140D04}
+a{color:#F3E7CC}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>Calorie camera</h1>
+<p id="msg">Install this to get the gold camera icon on your Home screen.</p>
+<button id="install" type="button" hidden>Install</button>
+<a id="open" href="https://claude.ai/artifact/HmSFXmaqboiT4uCkBESsTs">Open Calorie camera</a>
+</main>
+<script>
+const link = document.getElementById("open").href;
+if (matchMedia("(display-mode: standalone)").matches) {
+  document.getElementById("msg").textContent = "Opening…";
+  location.replace(link);
+} else {
+  const button = document.getElementById("install"), msg = document.getElementById("msg");
+  let ask = null;
+  msg.textContent = "To install: tap Chrome's ⋮ menu, then Add to Home screen, then Install.";
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); ask = e; button.hidden = false;
+    msg.textContent = "Tap Install to get the gold camera icon on your Home screen.";
+  });
+  button.addEventListener("click", async () => { if (ask) { ask.prompt(); await ask.userChoice; ask = null; button.hidden = true; } });
+  addEventListener("appinstalled", () => { button.hidden = true; msg.textContent = "Installed. Look for the gold camera on your Home screen."; });
+}
+</script>
+</body>
+</html>
